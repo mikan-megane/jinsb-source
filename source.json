@@ -14,6 +14,27 @@
       "tintColor": "#7d7aff",
       "versions": [
         {
+          "version": "2.3.1",
+          "date": "2026-12-31T21:05:12Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.1/jinsb.ipa",
+          "size": 3764559,
+          "localizedDescription": "- KeyboardStyle: fixed \"The keyboard could not be prepared\" / \"no usable the app thread\", which kept every look from working on some iPhones (#108).\n\nTested on iPhone Duo (iOS 27.1): the keyboard still gets its look. The iPhone from the report was not available, so the fix itself is not tested there."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-31T18:06:30Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.0/jinsb.ipa",
+          "size": 3764248,
+          "localizedDescription": "**New tweaks** (off by default: turn them on in the Tweaks tab, then Inject)\n\n- **KeyboardStyle**: black keyboard, or a picture or colour behind the keys, in all apps. Put pictures into `jinsb/Keyboard` in the Files app.\n- **Fonts**: another font for SpringBoard, no system file is changed. Pick one that iOS has, or put a ttf / otf into `jinsb/Fonts` in the Files app.\n\nFonts changes labels on the lock screen, in notifications and in the status bar. Apps, message text in notifications, the big lock screen clock and widgets keep their font.\n\nTested on iPhone Duo (iOS 27.1), cover display: keyboard in jinsb and Messages, dark and light; fonts on the lock screen and status bar. Not tested: other iPhones, the inner display, landscape, icon names."
+        },
+        {
+          "version": "2.2.2",
+          "date": "2026-12-31T17:07:03Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.2.2/jinsb.ipa",
+          "size": 3722018,
+          "localizedDescription": "- Fixed a respring when a tweak links two views after one of them was removed (#99)\n- Apps tab: correct message for apps that come with iOS (#101)\n\nTested on iPhone Duo: injection, and the call that caused the respring. Not tested: DuoBar Capsule itself over several hours."
+        },
+        {
           "version": "2.2.1",
           "date": "2026-12-31T14:54:18Z",
           "downloadURL": "https://github.com/34306/jinsb/releases/download/2.2.1/jinsb.ipa",
