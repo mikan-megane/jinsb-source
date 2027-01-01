@@ -14,6 +14,13 @@
       "tintColor": "#7d7aff",
       "versions": [
         {
+          "version": "2.3.2",
+          "date": "2026-12-31T22:20:58Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.2/jinsb.ipa",
+          "size": 3764999,
+          "localizedDescription": "- KeyboardStyle: fixed keys that did not type with the Picture and Colour looks (#109). The Black look was not affected.\n- KeyboardStyle: the picture also covers the row of suggestions.\n\nTested on iPhone Duo (iOS 27.1), cover display: typing works with Picture and Colour. Not tested: other iPhones, the inner display, the row of suggestions."
+        },
+        {
           "version": "2.3.1",
           "date": "2026-12-31T21:05:12Z",
           "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.1/jinsb.ipa",
@@ -215,13 +222,6 @@
           "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.1/jinsb.ipa",
           "size": 2791153,
           "localizedDescription": "Superseded by [1.0.3](https://github.com/34306/jinsb/releases/tag/1.0.3): a safety check added here refuses good addresses on some A13 - A17 phones, so Inject fails there with \"read of 0x... refused\"."
-        },
-        {
-          "version": "1.0",
-          "date": "2026-12-30T15:01:41Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0/jinsb.ipa",
-          "size": 2036253,
-          "localizedDescription": "iOS 27.0 - 27.2.1.\r\n\r\n**Tweaks included**\r\n- NetHUD, 2nd, MilkyWay, Atria, Dock5, DuoMirror, Cylinder.\r\n\r\n**Sources tab**\r\n- Add a source by its address, browse its tweaks, install, update and remove them.\r\n- Installed tweaks appear in the Tweaks tab with a switch and their settings.\r\n- A built-in source with three tweaks: ClearDock, LabelFade, NoPageDots.\r\n- `source_template/` and `tools/make_source.py` build a source of your own.\r\n\r\n**Version:**\r\n- `jinsb-x1.ipa`: for devices whose CPU type is `arm64e.x1`. iPhone Duo and iPhone 18 Pro/ Pro Max.\r\n- `jinsb.ipa`: plain arm64e, for every other device.\r\n\r\nTested on the iPhone Duo."
         }
       ],
       "appPermissions": {
