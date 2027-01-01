@@ -14,6 +14,27 @@
       "tintColor": "#7d7aff",
       "versions": [
         {
+          "version": "2.6.0",
+          "date": "2027-01-01T09:00:08Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.6.0/jinsb.ipa",
+          "size": 4102203,
+          "localizedDescription": "- Large sources work: a source list may now be up to 64 MB (8 MB before, sources with several hundred tweaks failed with \"the file is too large\").\n- Search: all sources, one source, and the installed tweaks. It looks at name, author, section and description.\n- Long lists load their icons in the background and read installed tweaks less often.\n- A source whose `repo.json` has a mistake now says what is wrong and where.\n\nTested on iPhone Duo, iOS 27.1: a source with 450 tweaks (160 KB and 23 MB lists), installing from it, the three searches, injection.\nNot tested: other devices."
+        },
+        {
+          "version": "2.5.0",
+          "date": "2027-01-01T08:31:02Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.5.0/jinsb.ipa",
+          "size": 4084382,
+          "localizedDescription": "- ClipLog: new setting \"When iOS asks to allow the paste\": show the question, always allow, or never allow. With \"never\", copies iOS asks about are not saved.\n- ClipLog: the list is saved again after jinsb was updated without a respring (open jinsb once after the update). Same change for Themes.\n- When SpringBoard crashes while a script tweak is calling something, jinsb names that tweak the next time it is opened. Thanks @Jond-ie (#103). Compiled tweaks (MilkyWay, Atria, ...) are not named.\n- Updates and Update All for sources, tidier Tweaks page, device and iOS build in the log (#104).\n- Shortcuts action for a tweak's setting, `setPref()` for scripts (#112).\n\nRespring once after updating, then inject.\n\nTested on iPhone Duo, iOS 27.1: injection, the three ClipLog choices, ClipLog's list after an update, the crash message.\nNot tested: other devices, the Themes change, Update All, the Shortcuts action.\nKnown: pasting an image from ClipLog automatically does not work for one user (#128); I could not reproduce it."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2027-01-01T05:08:17Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.4.0/jinsb.ipa",
+          "size": 3972490,
+          "localizedDescription": "- 2nd, ClipLog, RealActionButton and Themes keep running after jinsb is closed, until the next respring (#107 by @ezzuldinSt).\n- MilkyWay: the keyboard works in a window, buttons and name are in line (keyboard method found by @not-nullptr, #116).\n- ClipLog: new switch to save only when the list is opened, for those who get the paste prompt at every copy.\n- Atria: icon names are hidden with the grid's own setting.\n- Sources: the same source can't be added twice, clearer note for a tweak that is off (from #104 by @Jond-ie).\n- LabelFade: no invisible names when no opacity was set (#53 by @Beey1234567).\n\nTested on iPhone Duo, iOS 27.1 (outer screen): injection, 2nd staying after jinsb is closed, typing in a MilkyWay window (Safari), minimise, restore, close.\nNot tested: the other tweaks after jinsb is closed, MilkyWay on iPad, in landscape and on the inner screen, the new ClipLog switch.\n\nKnown: when a MilkyWay window is minimised while typing, the keyboard stays until the window is opened again or closed.\n\nNetHUD still needs jinsb open when its readout is beside the bell. Unsigned: sign it with your own tool."
+        },
+        {
           "version": "2.3.2",
           "date": "2026-12-31T22:20:58Z",
           "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.2/jinsb.ipa",
@@ -201,27 +222,6 @@
           "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.4/jinsb.ipa",
           "size": 2793031,
           "localizedDescription": "iOS 27.0 - 27.2.1. One file for every device.\n\n**Fixed since 1.0.3**\n- \"SpringBoard thread list (1 regular threads)\" (#19): right after a respring SpringBoard has short-lived threads among its first ones, and Inject gave up after 30 seconds of waiting for them to go. It now waits up to a minute and says so; a thread that still stays is stepped over. **After a respring, wait a little before you tap Inject.**\n\n**Confirmed by users on 1.0.3**: iPhone 16 Pro and 16 Pro Max (27.2.1), iPhone 14 Pro (27.0.1), iPhone 11 Pro.\n\n**Open**: two reports of the phone freezing after Inject with 1.0.3 (iPhone 15 and iPhone 15 Pro Max, 27.0.1; #2, #10). Not understood yet. If that happens, please send `jinsb_log.txt` from the app's folder in the Files app after the restart.\n\n**Tested** here on an iPhone Duo with iOS 27.1 only, including an Inject shortly after a respring. The longer wait itself did not come up in that run.\n\n`jinsb.ipa` is an unsigned Debug build from `d2d76f5`; sign it with a tool that keeps both slices of the binary. The unsigned file itself was not installed on a device."
-        },
-        {
-          "version": "1.0.3",
-          "date": "2026-12-30T16:26:35Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.3/jinsb.ipa",
-          "size": 2792278,
-          "localizedDescription": "iOS 27.0 - 27.2.1. One file for every device.\n\n**Fixed since 1.0.2**\n- \"read of 0x... refused\" followed by \"own proc / task not found\" (#10): the check added in 1.0.1 against reads outside kernel memory overflowed on phones whose kernel heap lies near the top of the address space, and refused good addresses. 1.0.1 and 1.0.2 cannot inject on those phones; use this version.\n- \"saved thread_ro not found on the helper's kernel stack\" on iPhone 15 with 27.0.1 (#2): the stack frame is now recognised by four of its five neighbours when exactly one place matches.\n\nEverything of 1.0.1 and 1.0.2 is included.\n\n**Tested** on an iPhone Duo with iOS 27.1 only. The fixes for other devices come from the logs in the issues; none of them has run on such a device here. If Inject fails, please post the whole Log tab.\n\n`jinsb.ipa` is an unsigned Debug build from `5f2e315`; sign it with a tool that keeps both slices of the binary. The unsigned file itself was not installed on a device."
-        },
-        {
-          "version": "1.0.2",
-          "date": "2026-12-30T16:24:03Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.2/jinsb.ipa",
-          "size": 2791474,
-          "localizedDescription": "Superseded by [1.0.3](https://github.com/34306/jinsb/releases/tag/1.0.3), which has the same change for the iPhone 16 Pro and fixes a safety check that refuses good addresses on some A13 - A17 phones."
-        },
-        {
-          "version": "1.0.1",
-          "date": "2026-12-30T16:15:51Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.1/jinsb.ipa",
-          "size": 2791153,
-          "localizedDescription": "Superseded by [1.0.3](https://github.com/34306/jinsb/releases/tag/1.0.3): a safety check added here refuses good addresses on some A13 - A17 phones, so Inject fails there with \"read of 0x... refused\"."
         }
       ],
       "appPermissions": {
