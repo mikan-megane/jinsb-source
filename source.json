@@ -14,6 +14,13 @@
       "tintColor": "#7d7aff",
       "versions": [
         {
+          "version": "2.7.0",
+          "date": "2027-01-02T10:24:28Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.7.0/jinsb.ipa",
+          "size": 6046494,
+          "localizedDescription": "- Keyboard: tweaks for the keyboard no longer end its process after some seconds (#167). They run in jinsb again, so jinsb has to stay open for them.\n- SpringBoard no longer crashes when ClipLog is switched off after its list was open (#145). The kernel panic in that report is not fixed: its cause is not known yet.\n- ClipLog: \"Always allow\" also answers the question of the app you paste into (#119).\n- Updating a tweak that is switched off leaves it off (#166).\n- Apps that come with iOS are refused before anything is done to them (#162).\n- A start in the background gives up in time and tries again (#163).\n- Respring asks SpringBoard to end when tweaks run (#134).\n- `setPref()` also works for scripts that stay without jinsb (#139). Scripts over 192 KB can stay, too (#146).\n- Up to 10 apps at once, and a closed app can be entered again (#132).\n- Build 24A8428 (iPhone 18 line, preinstalled 27.0) uses the kernelcache of 24A437. jinsb compares the kernel version first and stops if it is another one (#127, #164).\n- Developers: tweaks for a source can be written in Logos, see `source_template`.\n\nTested on iPhone Duo, iOS 27.1: injection, a keyboard tweak for two minutes and after closing jinsb, ClipLog switched off with its list open, updating a tweak that is off, Messages refused, respring, setPref, a large script, a Logos tweak.\nNot tested: other devices, build 24A8428, respring on iPad, ClipLog's paste question and the background start on a phone."
+        },
+        {
           "version": "2.6.0",
           "date": "2027-01-01T09:00:08Z",
           "downloadURL": "https://github.com/34306/jinsb/releases/download/2.6.0/jinsb.ipa",
@@ -215,13 +222,6 @@
           "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.5/jinsb.ipa",
           "size": 2792898,
           "localizedDescription": "iOS 27.0 - 27.2.1. One file for every device.\n\n**Fixed since 1.0.4**\n- \"thread port ... leads to ... - not a thread\" on the iPad Air 5 (M1, #20): the app expected a kernel thread at a 16-byte aligned address; they are 8-byte aligned. If the check still fails the message now carries what is needed to see why.\n\n**Confirmed by users**: iPhone 16 Pro and 16 Pro Max (27.2.1), iPhone 15 Pro Max, iPhone 14 Pro (27.0.1), iPhone 11 Pro.\n\n**Open**: the phone froze after Inject with 1.0.3 on an iPhone 15 and once on an iPhone 15 Pro Max (27.0.1; #2, #10); the same 15 Pro Max later injected fine with only Cylinder switched on. Which tweak was on at the freeze is not known yet. If a phone freezes, switch 2nd, NetHUD and MilkyWay off in the Tweaks tab before the next Inject, and please say which were on.\n\n**Tested** here on an iPhone Duo with iOS 27.1 only. The iPad fix has not run on an iPad.\n\n`jinsb.ipa` is an unsigned Debug build from `2c14440`; sign it with a tool that keeps both slices of the binary. The unsigned file itself was not installed on a device."
-        },
-        {
-          "version": "1.0.4",
-          "date": "2026-12-30T16:40:15Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.4/jinsb.ipa",
-          "size": 2793031,
-          "localizedDescription": "iOS 27.0 - 27.2.1. One file for every device.\n\n**Fixed since 1.0.3**\n- \"SpringBoard thread list (1 regular threads)\" (#19): right after a respring SpringBoard has short-lived threads among its first ones, and Inject gave up after 30 seconds of waiting for them to go. It now waits up to a minute and says so; a thread that still stays is stepped over. **After a respring, wait a little before you tap Inject.**\n\n**Confirmed by users on 1.0.3**: iPhone 16 Pro and 16 Pro Max (27.2.1), iPhone 14 Pro (27.0.1), iPhone 11 Pro.\n\n**Open**: two reports of the phone freezing after Inject with 1.0.3 (iPhone 15 and iPhone 15 Pro Max, 27.0.1; #2, #10). Not understood yet. If that happens, please send `jinsb_log.txt` from the app's folder in the Files app after the restart.\n\n**Tested** here on an iPhone Duo with iOS 27.1 only, including an Inject shortly after a respring. The longer wait itself did not come up in that run.\n\n`jinsb.ipa` is an unsigned Debug build from `d2d76f5`; sign it with a tool that keeps both slices of the binary. The unsigned file itself was not installed on a device."
         }
       ],
       "appPermissions": {
